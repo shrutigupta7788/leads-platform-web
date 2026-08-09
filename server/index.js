@@ -54,9 +54,12 @@ function authenticate(req, res, next) {
   const username = separator >= 0 ? credentials.slice(0, separator) : "";
   const password = separator >= 0 ? credentials.slice(separator + 1) : "";
 
+  const expectedUsername = process.env.API_USERNAME || "shruti";
+  const expectedPassword = process.env.API_PASSWORD || "shruti@12345!";
+
   if (
-    !safeEqual(username, process.env.API_USERNAME) ||
-    !safeEqual(password, process.env.API_PASSWORD)
+    !safeEqual(username, expectedUsername) ||
+    !safeEqual(password, expectedPassword)
   ) {
     return res.status(401).json({ error: "Invalid username or password" });
   }
