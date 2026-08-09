@@ -1,17 +1,18 @@
+const mongoose = require("mongoose");
 const path = require("path");
-require("dotenv").config({ path: path.join(__dirname, "../server/.env") });
+try {
+  require("dotenv").config({ path: path.join(__dirname, "../server/.env") });
+} catch (e) {}
 
 const { createApp } = require("../server/index");
 const { connect } = require("../server/db");
 
 let appInstance = null;
-let isConnected = false;
 
 module.exports = async (req, res) => {
-  if (!isConnected && process.env.MONGO_URI) {
+  if (mongoose.connection.readyState !== 1 && process.env.MONGO_URI) {
     try {
       await connect(process.env.MONGO_URI);
-      isConnected = true;
     } catch (err) {
       console.error("MongoDB Connection Error:", err);
     }
