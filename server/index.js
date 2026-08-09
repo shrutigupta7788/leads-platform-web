@@ -563,6 +563,8 @@ function createApp() {
     res.json({
       status: connected ? "ok" : "degraded",
       database: connected ? "connected" : "disconnected",
+      hasMongoUri: Boolean(process.env.MONGO_URI || req.hasMongoUri),
+      connectionError: req.lastDbError || null,
       databaseName: connected ? mongoose.connection.name : null,
       databaseHost: connected ? mongoose.connection.host : null,
     });
