@@ -9,7 +9,9 @@ const connect = async (uri) => {
 
   if (dnsServers.length) dns.setServers(dnsServers);
 
-  await mongoose.connect(uri);
+  await mongoose.connect(uri, {
+    serverSelectionTimeoutMS: 5000,
+  });
 
   console.log("MongoDB connected");
   console.log("Database:", mongoose.connection.name);
