@@ -1,0 +1,35 @@
+services:
+  leads-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: leads-platform
+    restart: unless-stopped
+    environment:
+      MONGO_URI: ${MONGO_URI}
+      API_USERNAME: ${API_USERNAME}
+      API_PASSWORD: ${API_PASSWORD}
+    expose:
+      - '4000'
+
+
+  api-gateway:
+  
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    restart: unless-stopped
+    environment:
+      MONGO_URI: ${MONGO_URI}
+      LEADS_SERVER_URL: ${LEADS_SERVER_URL:-http://leads-platform:4000}
+      LEADS_SERVER_USERNAME: ${LEADS_SERVER_USERNAME}
+      LEADS_SERVER_PASSWORD: ${LEADS_SERVER_PASSWORD}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      GATEWAY_PORT: 3000
+    expose:
+      - '3000'
+    
+    depends_on:
+      - leads-platform
